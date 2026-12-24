@@ -1,41 +1,94 @@
-# Bros||Crush
+# Bros || Crush
 
-A [libGDX](https://libgdx.com/) project generated with [gdx-liftoff](https://github.com/libgdx/gdx-liftoff).
+A 2D action-platformer game built with **Java 11**, **libGDX 1.13.0**, and **Box2D**. Battle through 4 Tiled maps filled with enemies, traps, chests, and a final boss fight leading to two story endings (*Bros* or *Crush*).
 
-This project was generated with a template including simple application launchers and an `ApplicationAdapter` extension that draws libGDX logo.
+**[Watch Demo Video on YouTube](https://youtu.be/_yIsIZmzkaY?si=Oo7Q2V0iPWRNlICT)**
 
-## Platforms
+---
 
-- `core`: Main module with the application logic shared by all platforms.
-- `lwjgl3`: Primary desktop platform using LWJGL3; was called 'desktop' in older docs.
+## Features
 
-## Gradle
+- **4 Playable Levels** (`FirstMapScreen` – `FourthMapScreen`) with custom Tiled (`.tmx`) maps and story intro screens.
+- **Box2D Physics & Combat**: melee and ranged attacks (`SwordSensor`, `Arrow`, `FireBall`), traps, portals, collectibles (`Potion`, `Book`, `Chest`), and a `bigMode` power-up.
+- **Enemy Variety & Boss Battle**: `Goblin`, `Orc`, `Mushroom`, `Skeleton`, `FlyEnemy`, and the final `Boss` fight.
+- **Dual Story Endings**: choose between the *Bros* and *Crush* endings (`EndGameChoiceCanvas`, `BrosStoryCanvas`, `CrushStoryCanvas`).
+- **UI & Audio**: Scene2D menu, level selector, guide and description screens, health/energy bars, background music, and sound effects.
 
-This project uses [Gradle](https://gradle.org/) to manage dependencies.
-The Gradle wrapper was included, so you can run Gradle tasks using `gradlew.bat` or `./gradlew` commands.
-Useful Gradle tasks and flags:
+---
 
-- `--continue`: when using this flag, errors will not stop the tasks from running.
-- `--daemon`: thanks to this flag, Gradle daemon will be used to run chosen tasks.
-- `--offline`: when using this flag, cached dependency archives will be used.
-- `--refresh-dependencies`: this flag forces validation of all dependencies. Useful for snapshot versions.
-- `build`: builds sources and archives of every project.
-- `cleanEclipse`: removes Eclipse project data.
-- `cleanIdea`: removes IntelliJ project data.
-- `clean`: removes `build` folders, which store compiled classes and built archives.
-- `eclipse`: generates Eclipse project data.
-- `idea`: generates IntelliJ project data.
-- `lwjgl3:jar`: builds application's runnable jar, which can be found at `lwjgl3/build/libs`.
-- `lwjgl3:run`: starts the application.
-- `test`: runs unit tests (if any).
+## Controls
 
-Note that most tasks that are not specific to a single project can be run with `name:` prefix, where the `name` should be replaced with the ID of a specific project.
-For example, `core:clean` removes `build` folder only from the `core` project.
-=======
-# Team members:
-  - `Ho Minh Dung`
-  - `Le Duc Chinh`
-  - `Nguyen Quang Duc`
-  - `Nguyen Ba Duc Anh`
-  - `Tran Gia Dinh`
-# Demo video: (https://youtu.be/_yIsIZmzkaY?si=Oo7Q2V0iPWRNlICT)
+| Key | Action |
+|---|---|
+| `A` / `D` | Move left / right |
+| `W` | Jump |
+| `J` | Attack 1 |
+| `K` | Attack 2 |
+| `L` | Attack 3 |
+| `O` | Trigger `bigMode` |
+
+---
+
+## Project Structure
+
+```text
+bros-crush-platformer/
+├── core/        # Shared game logic (Java + libGDX + Box2D)
+│   └── src/main/java/com/projectoop/game/
+│       ├── manager/   # GameManager, ScreenManager, Singleton
+│       ├── screens/   # Map screens (Level 1 – Level 4)
+│       ├── scences/   # HUD health & energy bars
+│       ├── sprites/   # Knight, enemies, boss, items, traps, weapons
+│       ├── tools/     # AudioManager, B2WorldCreator, WorldContactListener
+│       └── ui/        # Menus, story screens, descriptions, endings
+├── lwjgl3/      # Desktop launcher (LWJGL3) & packaging config
+├── assets/      # Sprites, Tiled maps (.tmx/.tsx), audio, backgrounds, UI
+├── skin/        # Scene2D UI skin referenced at runtime (`skin/uiskin.json`)
+├── build.gradle
+└── settings.gradle
+```
+
+---
+
+## Getting Started
+
+### Prerequisites
+- **JDK 11+**
+
+### Run Desktop Game
+```bash
+# Windows
+.\gradlew.bat lwjgl3:run
+
+# macOS / Linux
+./gradlew lwjgl3:run
+```
+
+> **Note:** On macOS, `-XstartOnFirstThread` is configured automatically in `lwjgl3/build.gradle`.
+> If running directly from an IDE, set the working directory appropriately so `skin/uiskin.json` and `assets/` resources resolve cleanly.
+
+### Build Runnable JAR
+```bash
+./gradlew lwjgl3:jar
+```
+The output JAR is generated under `lwjgl3/build/libs/`.
+
+---
+
+## Tech Stack
+
+- **Language**: Java 11
+- **Engine**: libGDX 1.13.0 (`gdx`, `gdx-backend-lwjgl3`, `gdx-freetype`)
+- **Physics**: Box2D (`gdx-box2d`)
+- **Maps**: Tiled (`.tmx` / `.tsx`)
+- **Build Tool**: Gradle
+
+---
+
+## Team Members
+
+- **Ho Minh Dung**
+- **Le Duc Chinh**
+- **Nguyen Quang Duc**
+- **Nguyen Ba Duc Anh**
+- **Tran Gia Dinh**
