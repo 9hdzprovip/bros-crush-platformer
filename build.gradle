@@ -58,7 +58,7 @@ configure(subprojects) {
 
 subprojects {
   version = '$projectVersion'
-  ext.appName = 'OOP_Project'
+  ext.appName = 'BrosCrush'
   repositories {
     mavenCentral()
     maven { url 'https://s01.oss.sonatype.org' }
@@ -70,4 +70,4 @@ subprojects {
   }
 }
 
-eclipse.project.name = 'OOP_Project' + '-parent'
+eclipse.project.name = 'BrosCrush-parent'
